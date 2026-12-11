@@ -81,7 +81,11 @@ export class PahekoClient {
           msg = String((parsed as { error: unknown }).error);
         }
       } catch {
-        /* réponse non JSON */
+        // Réponse non JSON (souvent une page HTML) : on ne garde qu'un extrait court.
+        const title = /<title>([^<]*)<\/title>/i.exec(text)?.[1];
+        const plain = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        msg = title ?? (plain.length > 300 ? plain.slice(0, 300) + "…" : plain);
+        if (res.status === 404) msg += " (vérifiez PAHEKO_URL)";
       }
       if (res.status === 401) msg = `Authentification refusée (vérifiez PAHEKO_USER / PAHEKO_PASSWORD). ${msg}`;
       throw new PahekoError(`Paheko ${method} /${path} → HTTP ${res.status} : ${msg}`.trim(), res.status, parsed);
