@@ -125,4 +125,4 @@ npm run build
 
 Code : `src/client.ts` (client HTTP, authentification Basic) et `src/index.ts` (outils MCP).
 
-Licence MIT.
+Licence Apache 2.0 (voir `LICENSE`).
