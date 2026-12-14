@@ -13,6 +13,7 @@ membres, activités et cotisations, comptabilité, requêtes SQL.
 | Activités / cotisations | `paheko_list_services`, `paheko_list_subscriptions`, `paheko_subscribe_member`, `paheko_import_subscriptions` |
 | Comptabilité | `paheko_accounting_years`, `paheko_accounting_charts`, `paheko_accounting_accounts`, `paheko_accounting_journal`, `paheko_account_journal` (grand livre d'un compte), `paheko_account_balances` (balance, éventuellement à une date), `paheko_accounting_export`, `paheko_get_transaction`, `paheko_create_transaction`, `paheko_update_transaction`, `paheko_set_transaction_links` |
 | Sauvegarde | `paheko_download_backup` (base SQLite ou ZIP des fichiers) |
+| Extension HelloAsso (lecture) | `paheko_helloasso_status` (état, connexion, ce qui manque), `paheko_helloasso_campaigns` (configuration des campagnes et des tarifs), `paheko_helloasso_orders` (commandes payées / pas encore synchronisées), `paheko_helloasso_payouts` (versements HelloAsso et leur ventilation par campagne/tarif), `paheko_helloasso_payouts_check` (rapprochement virements bancaires ↔ versements HelloAsso, solde du compte HelloAsso) |
 
 Exemples de demandes :
 
@@ -21,6 +22,14 @@ Exemples de demandes :
 - « Enregistre une recette de 40 € le 02/11/2026 au compte 756, cotisation du lot L30, et lie-la au membre. »
 - « Mets à jour la voie du lot R12 : allée du Levant. »
 - « Prévisualise l'import de ce CSV de membres. »
+- « Quelles campagnes HelloAsso ne sont pas encore configurées ? »
+- « Ventile le virement HelloAsso du 27/11/2026 par campagne. »
+
+### Extension HelloAsso
+
+L'extension HelloAsso de Paheko n'a pas d'API : ces outils lisent ses tables (`plugin_helloasso_*`) via `/api/sql`,
+en lecture seule. Ils ne renvoient jamais les jetons de connexion à HelloAsso. La configuration des campagnes
+et la synchronisation des commandes restent à faire dans l'interface de Paheko (Extensions → HelloAsso).
 
 ## 1. Créer un identifiant API dans Paheko
 
