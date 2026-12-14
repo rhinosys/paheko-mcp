@@ -16,6 +16,7 @@ import { writeFile, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { homedir } from "node:os";
 import { PahekoClient, PahekoError } from "./client.js";
+import { registerHelloAssoTools } from "./helloasso.js";
 
 const URL_ = process.env.PAHEKO_URL;
 const USER = process.env.PAHEKO_USER;
@@ -502,6 +503,12 @@ server.registerTool(
     return `Sauvegarde enregistrée : ${dest} (${data.length} octets)`;
   }),
 );
+
+/* ------------------------------------------------------------------ */
+/* Extension HelloAsso (lecture)                                       */
+/* ------------------------------------------------------------------ */
+
+registerHelloAssoTools(server, paheko, wrap);
 
 /* ------------------------------------------------------------------ */
 /* Écriture                                                            */

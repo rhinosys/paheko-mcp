@@ -69,7 +69,28 @@ export class PahekoClient {
       headers,
       body,
       signal: AbortSignal.timeout(this.timeoutMs),
+      // Ne pas suivre les redirections : un SSO (ex. YunoHost) renverrait sa page HTML en 200.
+      redirect: "manual",
     });
+
+    if (res.status >= 300 && res.status < 400) {
+      const loc = res.headers.get("location") ?? "?";
+      const host = (() => { try { return new URL(loc).host + new URL(loc).pathname; } catch { return loc; } })();
+      throw new PahekoError(
+        `Paheko ${method} /${path} → redirection HTTP ${res.status} vers ${host} : l'API est interceptée (SSO / portail ?). ` +
+          `Rendez le chemin /api accessible sans SSO (YunoHost : permission « api » ouverte aux visitors).`,
+        res.status,
+        null,
+      );
+    }
+    const ctype = res.headers.get("content-type") ?? "";
+    if (res.ok && /text\/html/i.test(ctype)) {
+      throw new PahekoError(
+        `Paheko ${method} /${path} → réponse HTML au lieu de JSON (vérifiez PAHEKO_URL ou un éventuel SSO devant l'API).`,
+        res.status,
+        null,
+      );
+    }
 
     if (!res.ok) {
       const text = await res.text();
